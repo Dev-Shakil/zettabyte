@@ -8,7 +8,7 @@ type UseFetchState<T> = {
   refetch: () => void;
 };
 
-export function useFetch<T = any>(url: string | null, config?: AxiosRequestConfig): UseFetchState<T> {
+export function useFetch<T = unknown>(url: string | null, config?: AxiosRequestConfig): UseFetchState<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
